@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Fine Payment{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Defaulters - Fine Payment</h1>
+
+{% if defaulters %}
+  <div class="space-y-4">
+  {% for transaction in defaulters %}
+    <form method="post" class="bg-white p-6 rounded shadow-md space-y-4">
+      {% csrf_token %}
+      <p><strong>User:</strong> {{ transaction.user.username }}</p>
+      <p><strong>Book:</strong> {{ transaction.book.title }} ({{ transaction.book.author }})</p>
+      <p><strong>Fine Amount:</strong> ₹{{ transaction.calculate_fine }}</p>
+      <input type="hidden" name="issue_id" value="{{ transaction.id }}">
+
+      <label class="flex items-center space-x-2">
+        <input type="checkbox" name="fine_paid" class="w-4 h-4">
+        <span>Fine Paid</span>
+      </label>
+
+      <textarea name="remarks" placeholder="Remarks (optional)" class="w-full border rounded px-3 py-2"></textarea>
+
+      <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Confirm</button>
+    </form>
+  {% endfor %}
+  </div>
+{% else %}
+  <p class="text-green-600">No defaulters found.</p>
+{% endif %}
+{% endblock %}

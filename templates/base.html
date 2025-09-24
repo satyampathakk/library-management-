@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Library Management{% endblock %}</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-900 min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="bg-blue-600 text-white py-3 shadow-md">
+    <div class="container mx-auto flex justify-between items-center px-4">
+      <h1 class="text-xl font-bold">Library Management</h1>
+<nav>
+  <ul class="flex space-x-4">
+    {% if request.session.username %}
+      <li>Hi, {{ request.session.username }}</li>
+      <li><a href="{% url 'logout' %}" class="hover:underline">Logout</a></li>
+      {% if request.session.role == 'admin' %}
+        <li><a href="{% url 'maintenance' %}" class="hover:underline">Maintenance</a></li>
+        <li><a href="{% url 'transactions' %}" class="hover:underline">Transactions</a></li>
+        <li><a href="{% url 'reports' %}" class="hover:underline">Reports</a></li>
+      {% endif %}
+    {% else %}
+      <li><a href="{% url 'login' %}" class="hover:underline">Login</a></li>
+    {% endif %}
+    
+  </ul>
+</nav>
+
+
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 container mx-auto px-4 py-6">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white text-center py-4">
+    <p>&copy; {{ now|date:"Y" }} Library Management System</p>
+  </footer>
+
+</body>
+</html>

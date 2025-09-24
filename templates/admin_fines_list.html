@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}User Fines{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">User Fines</h1>
+
+{% if users_with_fines %}
+<table class="w-full table-auto border-collapse border border-gray-300">
+  <thead>
+    <tr class="bg-gray-200">
+      <th class="border px-4 py-2">User</th>
+      <th class="border px-4 py-2">Total Fine (₹)</th>
+      <th class="border px-4 py-2">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for entry in users_with_fines %}
+    <tr>
+      <td class="border px-4 py-2">{{ entry.user.username }}</td>
+      <td class="border px-4 py-2">{{ entry.total_fine }}</td>
+      <td class="border px-4 py-2">
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="user_id" value="{{ entry.user.id }}">
+          <button type="submit" class="bg-green-600 text-white px-3 py-1 rounded">Mark Paid</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No pending fines.</p>
+{% endif %}
+
+{% endblock %}
